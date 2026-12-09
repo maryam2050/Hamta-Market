@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدیریت همتا مارکت</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f2f6f7;color:#243746}
+header{background:#102f46;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{color:#b9e8df;margin-bottom:0}
+.container{max-width:1100px;margin:25px auto;padding:15px}
+.panel{background:white;border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 3px 14px #0000000c}
+input{width:100%;padding:13px;border:1px solid #d5e0e5;border-radius:9px;margin:9px 0;font-size:15px}
+button{border:0;background:#087f83;color:white;padding:12px 18px;border-radius:9px;cursor:pointer;font-size:14px;margin:4px}
+button:hover{background:#075e68}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}
+.stat{background:#e8f5f2;padding:20px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#087f83;margin-top:8px}
+.menu{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
+.menu button{background:#173e55}
+.menu button.active{background:#c59b4b}
+.section{display:none}
+.section.active{display:block}
+h2{color:#087f83}
+.note{font-size:12px;color:#71818a;line-height:2}
+footer{text-align:center;padding:20px;color:#788b94}
+</style>
+</head>
+<body>
+
+<header>
+<h1>همتا مارکت</h1>
+<p>پنل مدیریت مرکزی | بازار مهربانی، همراه همیشگی</p>
+</header>
+
+<div class="container">
+
+<div class="panel" id="login">
+<h2>ورود مالک اصلی</h2>
+<p>به پنل مدیریت همتا مارکت خوش آمدید.</p>
+<input id="mobile" placeholder="شماره موبایل آزمایشی">
+<input id="code" placeholder="رمز آزمایشی" type="password">
+<button onclick="login()">ورود به پنل مدیریت</button>
+<p class="note">ورود نمایشی: شماره 09120000000 و رمز 123456</p>
+</div>
+
+<div id="dashboard" style="display:none">
+
+<div class="panel">
+<h2>سلام، مالک اصلی همتا مارکت 🌷</h2>
+<p>به مرکز مدیریت بازار خوش آمدید.</p>
+</div>
+
+<div class="cards">
+<div class="stat">تعداد مشتریان<strong>۰</strong></div>
+<div class="stat">تعداد فروشندگان<strong>۰</strong></div>
+<div class="stat">سفارش‌های امروز<strong>۰</strong></div>
+<div class="stat">درآمد امروز<strong>۰ تومان</strong></div>
+</div>
+
+<div class="panel" style="margin-top:20px">
+<div class="menu">
+<button class="active" onclick="showSection('overview',this)">نمای کلی</button>
+<button onclick="showSection('cities',this)">شهرها و محله‌ها</button>
+<button onclick="showSection('sellers',this)">فروشندگان</button>
+<button onclick="showSection('categories',this)">دسته‌بندی‌ها</button>
+<button onclick="showSection('orders',this)">سفارش‌ها</button>
+<button onclick="showSection('ads',this)">تبلیغات</button>
+<button onclick="showSection('settings',this)">تنظیمات</button>
+</div>
+
+<div id="overview" class="section active">
+<h2>داشبورد مرکزی</h2>
+<p>از این قسمت می‌توانی بخش‌های مختلف بازار را مدیریت کنی.</p>
+</div>
+
+<div id="cities" class="section">
+<h2>مدیریت شهرها و محله‌ها</h2>
+<input id="cityName" placeholder="نام شهر جدید">
+<button onclick="addItem('cityName','cityList')">افزودن شهر</button>
+<ul id="cityList"></ul>
+</div>
+
+<div id="sellers" class="section">
+<h2>مدیریت فروشندگان</h2>
+<p>در این قسمت درخواست‌های ثبت‌نام فروشندگان بررسی خواهند شد.</p>
+<ul>
+<li>بررسی مدارک</li>
+<li>تأیید یا رد درخواست</li>
+<li>تعلیق فعالیت فروشگاه</li>
+</ul>
+</div>
+
+<div id="categories" class="section">
+<h2>مدیریت دسته‌بندی‌ها</h2>
+<input id="categoryName" placeholder="نام دسته‌بندی جدید">
+<button onclick="addItem('categoryName','categoryList')">افزودن دسته‌بندی</button>
+<ul id="categoryList"></ul>
+</div>
+
+<div id="orders" class="section">
+<h2>مدیریت سفارش‌ها</h2>
+<p>در نسخه آزمایشی هنوز سفارشی ثبت نشده است.</p>
+</div>
+
+<div id="ads" class="section">
+<h2>مدیریت تبلیغات</h2>
+<p>مدیریت بنرها و پیشنهادهای ویژه در این بخش قرار می‌گیرد.</p>
+</div>
+
+<div id="settings" class="section">
+<h2>تنظیمات مالک اصلی</h2>
+<p>سطح دسترسی مالک اصلی: کامل</p>
+<p>مدیریت مدیران و تعیین سطح دسترسی آن‌ها در مراحل بعدی اضافه می‌شود.</p>
+<button onclick="logout()">خروج از پنل</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<footer>همتا مارکت | بازار مهربانی، همراه همیشگی</footer>
+
+<script>
+function login(){
+const m=document.getElementById('mobile').value;
+const c=document.getElementById('code').value;
+if(m==='09120000000' && c==='123456'){
+document.getElementById('login').style.display='none';
+document.getElementById('dashboard').style.display='block';
+}else{
+alert('اطلاعات ورود آزمایشی صحیح نیست.');
+}
+}
+function logout(){
+document.getElementById('dashboard').style.display='none';
+document.getElementById('login').style.display='block';
+}
+function showSection(id,btn){
+document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.menu button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+}
+function addItem(inputId,listId){
+const input=document.getElementById(inputId);
+const value=input.value.trim();
+if(!value){alert('لطفاً نام را وارد کن.');return;}
+const li=document.createElement('li');
+li.textContent=value;
+document.getElementById(listId).appendChild(li);
+input.value='';
+}
+</script>
+</body>
+</html>
