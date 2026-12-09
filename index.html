@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>همتا مارکت | بازار مهربانی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f7f8f5;color:#183b49}
+header{background:#123d50;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#54d5c1}
+header p{font-size:12px;margin:7px 0 0;color:#d4e8e5}
+header button,.main-btn{border:0;border-radius:12px;padding:12px 20px;background:#d9b66d;color:#173b48;font-weight:bold;cursor:pointer}
+.hero{padding:55px 7%;background:linear-gradient(120deg,#d9f1e9,#f7edda)}
+.hero h1{font-size:32px;margin:0 0 15px}
+.hero p{line-height:2;color:#42616a}
+.search{display:flex;max-width:600px;margin-top:25px;gap:8px}
+.search input{flex:1;min-width:0;padding:15px;border:1px solid #cbd9d5;border-radius:12px;font-size:15px}
+.search button{background:#147d79;color:white;border:0;border-radius:12px;padding:0 22px;cursor:pointer}
+section{padding:30px 6%}
+h2{font-size:22px;margin:0 0 20px}
+.tabs{display:flex;gap:12px;flex-wrap:wrap}
+.tab{background:white;border:1px solid #dce8e2;border-radius:14px;padding:17px 22px;cursor:pointer;color:#164b55;font-weight:bold}
+.tab.active,.tab:hover{background:#147d79;color:white}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:13px}
+.category{background:white;padding:22px 12px;border-radius:15px;text-align:center;box-shadow:0 3px 12px #163b4910}
+.category .emoji{font-size:30px;display:block;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:white;border-radius:15px;padding:20px;box-shadow:0 3px 12px #163b4910}
+.card h3{margin-top:0}
+.card p{color:#62777a;line-height:1.8;font-size:14px}
+.card button{background:#e0f3ed;color:#12645f;border:0;padding:10px 15px;border-radius:9px;cursor:pointer}
+footer{background:#123d50;color:#e5f1ed;text-align:center;padding:25px;line-height:2}
+.small{font-size:12px;color:#c5ded8}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">همتا <span>مارکت</span></div>
+    <p>بازار مهربانی، همراه همیشگی</p>
+  </div>
+  <button onclick="alert('بخش ورود و ثبت‌نام در نسخه بعدی تکمیل می‌شود.')">ورود / ثبت‌نام</button>
+</header>
+
+<div class="hero">
+  <h1>خرید آسان، خدمات مطمئن، از همسایگان خودت</h1>
+  <p>فروشگاه‌ها و خدمات اطراف خودت را پیدا کن و از کسب‌وکارهای محلی حمایت کن.</p>
+  <div class="search">
+    <input id="searchInput" placeholder="دنبال چه چیزی می‌گردی؟">
+    <button onclick="searchItems()">جست‌وجو</button>
+  </div>
+</div>
+
+<section>
+  <h2>به همتا مارکت خوش آمدی 🌿</h2>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('shop',this)">🛍️ خرید محصولات</button>
+    <button class="tab" onclick="showTab('service',this)">🧰 دریافت خدمات</button>
+  </div>
+</section>
+
+<section id="shopSection">
+  <h2>دسته‌بندی محصولات</h2>
+  <div class="categories">
+    <div class="category"><span class="emoji">🥬</span>میوه، سبزی و صیفی‌جات</div>
+    <div class="category"><span class="emoji">🛒</span>سوپرمارکت</div>
+    <div class="category"><span class="emoji">🍯</span>محصولات ارگانیک</div>
+    <div class="category"><span class="emoji">🍲</span>غذاهای خانگی</div>
+    <div class="category"><span class="emoji">💄</span>زیبایی و مراقبت</div>
+    <div class="category"><span class="emoji">👗</span>پوشاک</div>
+    <div class="category"><span class="emoji">🎨</span>صنایع دستی</div>
+    <div class="category"><span class="emoji">🍞</span>نان و شیرینی</div>
+    <div class="category"><span class="emoji">🏠</span>لوازم خانه</div>
+  </div>
+</section>
+
+<section id="serviceSection" style="display:none">
+  <h2>دسته‌بندی خدمات</h2>
+  <div class="categories">
+    <div class="category"><span class="emoji">🧹</span>نظافت منزل</div>
+    <div class="category"><span class="emoji">👶</span>نگهداری کودک</div>
+    <div class="category"><span class="emoji">👵</span>مراقبت از سالمند</div>
+    <div class="category"><span class="emoji">🔧</span>تعمیرات فنی</div>
+    <div class="category"><span class="emoji">📚</span>آموزش و تدریس</div>
+    <div class="category"><span class="emoji">💇</span>خدمات زیبایی</div>
+    <div class="category"><span class="emoji">🤝</span>کمک و همراهی</div>
+  </div>
+</section>
+
+<section>
+  <h2>چرا همتا مارکت؟</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>📍 کسب‌وکارهای نزدیک</h3>
+      <p>فروشگاه‌ها و ارائه‌دهندگان خدمات محله خودت را پیدا کن.</p>
+    </div>
+    <div class="card">
+      <h3>💚 خرید مطمئن</h3>
+      <p>امکان مشاهده اطلاعات فروشنده و ثبت نظر و امتیاز.</p>
+    </div>
+    <div class="card">
+      <h3>🌟 حمایت از محله</h3>
+      <p>با خرید محلی به رونق کسب‌وکارهای همسایگان کمک کن.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>همتا مارکت</strong>
+  <div>بازار مهربانی، همراه همیشگی</div>
+  <div class="small">نسخه اولیه نمایشی پروژه</div>
+</footer>
+
+<script>
+function showTab(type,button){
+  document.getElementById('shopSection').style.display=type==='shop'?'block':'none';
+  document.getElementById('serviceSection').style.display=type==='service'?'block':'none';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  button.classList.add('active');
+}
+function searchItems(){
+  const q=document.getElementById('searchInput').value.trim();
+  if(!q){alert('لطفاً عبارت موردنظر را بنویس.');return;}
+  const items=[...document.querySelectorAll('.category')];
+  let found=0;
+  items.forEach(item=>{
+    const match=item.innerText.includes(q);
+    item.style.display=match?'block':'none';
+    if(match)found++;
+  });
+  if(!found)alert('موردی پیدا نشد. در نسخه‌های بعدی جست‌وجوی کامل اضافه می‌شود.');
+}
+</script>
+</body>
+  </html>
+  
