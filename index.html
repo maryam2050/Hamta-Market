@@ -24,9 +24,36 @@ h2{font-size:22px;margin:0 0 20px}
 .tabs{display:flex;gap:12px;flex-wrap:wrap}
 .tab{background:white;border:1px solid #dce8e2;border-radius:14px;padding:17px 22px;cursor:pointer;color:#164b55;font-weight:bold}
 .tab.active,.tab:hover{background:#147d79;color:white}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:13px}
-.category{background:white;padding:22px 12px;border-radius:15px;text-align:center;box-shadow:0 3px 12px #163b4910}
-.category .emoji{font-size:30px;display:block;margin-bottom:10px}
+
+.categories{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:18px;
+}
+
+.category{
+  background:linear-gradient(145deg,#ffffff,#f0faf7);
+  padding:28px 14px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 5px 18px #163b4912;
+  border:1px solid #e1efea;
+  transition:all .25s ease;
+  min-height:145px;
+}
+
+.category:hover{
+  transform:translateY(-5px);
+  box-shadow:0 9px 22px #147d7925;
+  border-color:#54c7b5;
+}
+
+.category .emoji{
+  font-size:38px;
+  display:block;
+  margin-bottom:13px;
+}
+  
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
 .card{background:white;border-radius:15px;padding:20px;box-shadow:0 3px 12px #163b4910}
 .card h3{margin-top:0}
